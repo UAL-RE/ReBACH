@@ -1160,7 +1160,8 @@ class Article:
             for folder in self.matched_curation_folder_list:
                 path = os.path.join(curation_storage_location, folder)
                 curation_folder_size += self.get_file_size_of_given_path(path, "UAL_RDM")
-        elif len(self.matched_curation_folder_list) == 0 and len(article_data) != 0:
+        elif self.input_articles_id or article_data:
+            # An explicit selection that matched nothing must not scan the entire curation root.
             curation_folder_size = 0
         else:
             curation_folder_size = self.get_file_size_of_given_path(curation_storage_location, "UAL_RDM")
